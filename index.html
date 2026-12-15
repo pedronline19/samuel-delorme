@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Les PDF de Samuel Delorme, agent indépendant à Granby : recettes et modèles de contrats, paiement PayPal et pourboire." />
+<link rel="icon" href="data:," />
+<title>Mes PDF — Samuel Delorme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0c0a;
+    --bg-2:#151310;
+    --panel:#1a1712;
+    --panel-2:#201b14;
+    --line:#3a3122;
+    --line-soft:#2a2419;
+    --gold:#c9a24b;
+    --gold-bright:#e8c877;
+    --gold-dark:#8a6d2a;
+    --text:#f3ecdd;
+    --muted:#c9bfa8;
+    --faint:#9c917b;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 50% -120px, rgba(201,162,75,.16), transparent 65%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold-bright)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* ---------- En-tête ---------- */
+  header{padding:44px 0 8px;text-align:center}
+  .rule{display:flex;align-items:center;gap:14px;max-width:420px;margin:0 auto 22px}
+  .rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold-dark))}
+  .rule::after{background:linear-gradient(90deg,var(--gold-dark),transparent)}
+  .rule span{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none}
+  h1{
+    font-family:"Cormorant Garamond", Georgia, serif;
+    font-weight:600;
+    font-size:clamp(2.6rem,8vw,4.4rem);
+    line-height:1.02;
+    margin:0;
+    letter-spacing:.01em;
+  }
+  h1 em{font-style:normal;color:var(--gold-bright)}
+  .role{margin:14px 0 0;font-size:1.05rem;color:var(--muted)}
+  .role strong{color:var(--text);font-weight:700}
+  .contact{margin:6px 0 0}
+  .contact a{
+    display:inline-block;padding:8px 4px;min-height:36px;
+    font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);
+  }
+  .contact a:hover,.contact a:focus-visible{border-bottom-color:var(--gold)}
+  .intro{max-width:640px;margin:26px auto 0;color:var(--muted);text-align:center}
+  .intro strong{color:var(--text)}
+
+  /* ---------- Produits ---------- */
+  main{padding:36px 0 10px}
+  .grid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:820px){.grid{grid-template-columns:1fr 1fr;align-items:stretch}}
+  .card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    padding:28px 24px 24px;
+    display:flex;flex-direction:column;
+  }
+  .kicker{
+    font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 10px;
+  }
+  .card h2{
+    font-family:"Cormorant Garamond", Georgia, serif;
+    font-weight:600;font-size:2rem;line-height:1.12;margin:0 0 6px;
+  }
+  .price{font-size:1.35rem;font-weight:800;color:var(--gold-bright);margin:4px 0 14px}
+  .price small{font-size:.9rem;font-weight:600;color:var(--muted)}
+  .card p{margin:0 0 14px;color:var(--muted)}
+  .card ul{margin:0 0 20px;padding:0;list-style:none;color:var(--muted)}
+  .card li{position:relative;padding:7px 0 7px 26px;border-top:1px solid var(--line-soft)}
+  .card li:first-child{border-top:0}
+  .card li::before{
+    content:"";position:absolute;left:4px;top:16px;
+    width:6px;height:6px;background:var(--gold);transform:rotate(45deg);
+  }
+  .card li strong{color:var(--text)}
+  .spacer{flex:1}
+  .note{font-size:.92rem;color:var(--faint);margin:14px 0 0;text-align:center}
+
+  /* ---------- Boutons PayPal ---------- */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;padding:14px 20px;
+    border-radius:12px;text-decoration:none;text-align:center;
+    font-weight:800;font-size:1.02rem;line-height:1.25;
+    transition:filter .15s ease, transform .15s ease;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#241a05}
+  .btn .pp{font-style:italic;font-weight:800;letter-spacing:-.02em}
+  .price-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .price-choices .btn{
+    flex-direction:column;gap:2px;padding:12px 6px;min-height:64px;
+    background:var(--bg-2);color:var(--text);border:1px solid var(--line);
+  }
+  .price-choices .btn:hover{border-color:var(--gold)}
+  .price-choices .amount{font-size:1.3rem;font-weight:800;color:var(--gold-bright)}
+  .price-choices .via{font-size:.78rem;font-weight:600;color:var(--faint)}
+  .choose{margin:0 0 10px;font-weight:700;color:var(--text)}
+
+  /* ---------- Pourboire ---------- */
+  .tip{
+    margin-top:20px;text-align:center;
+    background:
+      radial-gradient(600px 260px at 50% -60px, rgba(201,162,75,.22), transparent 70%),
+      linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--gold-dark);
+    border-radius:var(--radius);
+    padding:34px 24px 28px;
+  }
+  .tip h2{
+    font-family:"Cormorant Garamond", Georgia, serif;
+    font-weight:600;font-size:2.15rem;line-height:1.12;margin:0 0 8px;
+  }
+  .tip p{max-width:560px;margin:0 auto 22px;color:var(--muted)}
+  .tip .btn{max-width:460px;margin:0 auto;font-size:1.1rem;min-height:60px}
+  .tip .note{margin-top:14px}
+
+  /* ---------- Comment ça marche ---------- */
+  .steps{padding:40px 0 6px}
+  .steps h2{
+    font-family:"Cormorant Garamond", Georgia, serif;font-weight:600;
+    font-size:1.9rem;text-align:center;margin:0 0 22px;
+  }
+  .steps ol{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:1fr;gap:14px;
+  }
+  @media(min-width:820px){.steps ol{grid-template-columns:repeat(3,1fr)}}
+  .steps li{
+    background:var(--bg-2);border:1px solid var(--line-soft);
+    border-radius:14px;padding:20px;color:var(--muted);
+  }
+  .steps .num{
+    display:block;font-family:"Cormorant Garamond", Georgia, serif;
+    font-size:1.9rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:8px;
+  }
+  .steps strong{color:var(--text)}
+
+  footer{
+    margin-top:44px;border-top:1px solid var(--line-soft);
+    padding:26px 0 40px;text-align:center;color:var(--faint);font-size:.95rem;
+  }
+  footer p{margin:4px 0}
+  footer a{display:inline-block;padding:6px 2px;min-height:36px;font-weight:600;text-decoration:none}
+  footer a:hover,footer a:focus-visible{text-decoration:underline}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<img src="banniere.webp" alt="Samuel Delorme" style="width:100%;display:block">
+<div class="wrap">
+
+  <header>
+    <div class="rule" aria-hidden="true"><span></span></div>
+    <h1>Mes PDF<br><em>Samuel Delorme</em></h1>
+    <p class="role"><strong>Agent indépendant à Granby</strong></p>
+    <p class="contact"><a href="mailto:pedronline19@gmail.com">pedronline19@gmail.com</a></p>
+    <p class="intro">Mes documents en PDF, vendus directement ici. Tu paies avec <strong>PayPal</strong>, et la livraison se fait en numérique après le paiement. Tu peux aussi me laisser un <strong>pourboire</strong> du montant que tu veux.</p>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      <!-- Recettes -->
+      <section class="card" aria-labelledby="recettes-titre">
+        <p class="kicker">Recettes · Les deux PDF ensemble</p>
+        <h2 id="recettes-titre">Mes recettes en PDF</h2>
+        <p class="price">2,00&nbsp;$ <small>CAD — les deux ensemble</small></p>
+        <ul>
+          <li><strong>5 menus par semaine qui se recyclent</strong> — 175 pages, 52 semaines.</li>
+          <li><strong>Recettes 20&nbsp;$ par semaine</strong> (version refaite) — 157 pages, 52 semaines × 5 recettes déjeuner / dîner / souper, plus 2 desserts recyclables par semaine.</li>
+          <li>Calories (<strong>kcal</strong>) calculées par portion.</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn btn-gold" href="https://www.paypal.com/ncp/payment/2N3AQ3B5YLEDA" target="_blank" rel="noopener noreferrer">
+          <span>Acheter les 2 PDF — 2,00&nbsp;$ avec <span class="pp">PayPal</span></span>
+        </a>
+        <p class="note">Livraison numérique après paiement.</p>
+      </section>
+
+      <!-- Contrats -->
+      <section class="card" aria-labelledby="contrats-titre">
+        <p class="kicker">Contrats · Tu choisis ton prix</p>
+        <h2 id="contrats-titre">4 modèles de contrats en PDF</h2>
+        <p class="price">2&nbsp;$ · 5&nbsp;$ · 10&nbsp;$ <small>CAD — à ton choix</small></p>
+        <ul>
+          <li>Contrat <strong>bundle cellulaire</strong></li>
+          <li>Contrat <strong>TV IP</strong></li>
+          <li>Contrat <strong>téléphone + TV IP</strong></li>
+          <li>Contrat de <strong>prêt d’argent</strong></li>
+          <li>Modèles à <strong>adapter avant usage</strong>, à remplir et imprimer.</li>
+        </ul>
+        <div class="spacer"></div>
+        <p class="choose">Choisis le prix que tu veux payer :</p>
+        <div class="price-choices">
+          <a class="btn" href="https://www.paypal.com/ncp/payment/TPNDEW74KCT8Y" target="_blank" rel="noopener noreferrer" aria-label="Acheter les 4 modèles de contrats pour 2 dollars avec PayPal">
+            <span class="amount">2&nbsp;$</span><span class="via">avec PayPal</span>
+          </a>
+          <a class="btn" href="https://www.paypal.com/ncp/payment/D967G8D5VW7J6" target="_blank" rel="noopener noreferrer" aria-label="Acheter les 4 modèles de contrats pour 5 dollars avec PayPal">
+            <span class="amount">5&nbsp;$</span><span class="via">avec PayPal</span>
+          </a>
+          <a class="btn" href="https://www.paypal.com/ncp/payment/KCNQD5VMRNPHU" target="_blank" rel="noopener noreferrer" aria-label="Acheter les 4 modèles de contrats pour 10 dollars avec PayPal">
+            <span class="amount">10&nbsp;$</span><span class="via">avec PayPal</span>
+          </a>
+        </div>
+        <p class="note">Livraison numérique après paiement.</p>
+      </section>
+    </div>
+
+    <!-- Pourboire -->
+    <section class="tip" aria-labelledby="pourboire-titre">
+      <p class="kicker">Pourboire</p>
+      <h2 id="pourboire-titre">Laisser un pourboire</h2>
+      <p>Pourboire pour Samuel Delorme, agent indépendant à Granby. Le montant est libre, en dollars canadiens — tu écris celui que tu veux sur PayPal. Merci&nbsp;!</p>
+      <a class="btn btn-gold" href="https://www.paypal.com/ncp/payment/L8VUXQW827DRN" target="_blank" rel="noopener noreferrer">
+        <span>Donner un pourboire avec <span class="pp">PayPal</span></span>
+      </a>
+      <p class="note">Montant libre · CAD</p>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section class="steps" aria-labelledby="marche-titre">
+      <h2 id="marche-titre">Comment ça marche</h2>
+      <ol>
+        <li><span class="num">1</span><strong>Choisis ton PDF</strong> et clique sur le bouton PayPal.</li>
+        <li><span class="num">2</span><strong>Paie en ligne</strong> avec PayPal, en toute sécurité.</li>
+        <li><span class="num">3</span><strong>Reçois ton PDF</strong> en livraison numérique après le paiement. Une question&nbsp;? Écris-moi à <a href="mailto:pedronline19@gmail.com">pedronline19@gmail.com</a>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong style="color:var(--muted)">Samuel Delorme</strong> — agent indépendant à Granby</p>
+    <p><a href="mailto:pedronline19@gmail.com">pedronline19@gmail.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
